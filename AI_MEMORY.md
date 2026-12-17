@@ -144,6 +144,6 @@ La app cuenta con un **Split Switcher animado** en el header que transforma colo
 - [x] Frontend completo y verificado en escritorio y móvil
 - [x] Código subido a GitHub (`angelrodriguezurbina-create/whislist`)
 - [x] `AI_MEMORY.md`, `vercel.json`, `supabase/schema.sql` idempotente y script `npm run check:supabase`
-- [ ] Crear proyecto en Supabase y ejecutar `supabase/schema.sql` en SQL Editor
-- [ ] Crear `.env` local con `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` y validar con `npm run check:supabase`
-- [ ] Importar repositorio en Vercel, configurar las mismas variables de entorno y hacer Deploy
+- [x] Crear proyecto en Supabase y ejecutar `supabase/schema.sql` en SQL Editor (`GRANT` + RLS + Realtime + Storage)
+- [x] Crear `.env` local con `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` y `VITE_DEFAULT_CURRENCY=COP` y validar con `npm run check:supabase` (OK)
+- [ ] Importar repositorio en Vercel, configurar las mismas 3 variables de entorno y hacer Deploy
