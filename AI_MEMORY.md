@@ -8,7 +8,7 @@
 
 - **Nombre:** WISHLIST 24/7 — Nuestros Antojos
 - **Objetivo:** Aplicación web interactiva **Mobile-First** tipo "Wishlist de Pareja" donde ambos pueden subir fotos desde sus celulares de las cosas que quieren recibir de regalo, filtrar por prioridad/precio, abrir links de compra y marcar regalos como conseguidos.
-- **Repositorio GitHub:** https://github.com/angelrodriguez266-cpu/Whislist
+- **Repositorio GitHub:** https://github.com/angelrodriguezurbina-create/whislist
 - **Rama principal:** `main`
 - **Stack técnico:**
   - React 19 + TypeScript + Vite 6
@@ -132,8 +132,7 @@ La app cuenta con un **Split Switcher animado** en el header que transforma colo
    - Se realizó verificación visual e interactiva en navegador real (`http://localhost:5173`): 0 errores de consola, 0 recursos fallidos, ambos universos probados, flujo completo de detalle → Conseguidos → restaurar, modal de creación y vista móvil `390×844` sin desbordamiento horizontal.
    - Se aplicaron mejoras visuales detectadas en QA: columnas adaptativas `md:columns-3` / `xl:columns-4` según cantidad de ítems, scrollbar oscuro en modo Underground (`color-scheme: dark`), compactación del modal de creación y ajuste de etiquetas en móvil.
 2. **Publicación en GitHub:**
-   - El usuario indicó subir el proyecto a `https://github.com/angelrodriguez266-cpu/Whislist.git`.
-   - Se inicializó Git en rama `main`, se hizo el commit inicial `5ab7da1` (36 archivos, sin `node_modules` ni `dist`) y se empujó a `origin/main`.
+   - Se inicializó Git en rama `main` (commit `5ab7da1`, 36 archivos sin `node_modules` ni `dist`) y posteriormente se migró el remoto `origin` a `https://github.com/angelrodriguezurbina-create/whislist.git`.
 3. **Preparación para Supabase + Deploy en Vercel + AI Memory (fase actual):**
    - El usuario solicitó organizar la conexión con Supabase para dejar la base de datos lista antes del deploy en Vercel, y agregar esta memoria de IA (`AI_MEMORY.md`).
    - Se añadió `AI_MEMORY.md`, `vercel.json`, `scripts/check-supabase.mjs` (`npm run check:supabase`) y se hizo idempotente `supabase/schema.sql`.
@@ -143,7 +142,7 @@ La app cuenta con un **Split Switcher animado** en el header que transforma colo
 ## 7. Estado Actual y Próximos Pasos
 
 - [x] Frontend completo y verificado en escritorio y móvil
-- [x] Código subido a GitHub (`angelrodriguez266-cpu/Whislist`)
+- [x] Código subido a GitHub (`angelrodriguezurbina-create/whislist`)
 - [x] `AI_MEMORY.md`, `vercel.json`, `supabase/schema.sql` idempotente y script `npm run check:supabase`
 - [ ] Crear proyecto en Supabase y ejecutar `supabase/schema.sql` en SQL Editor
 - [ ] Crear `.env` local con `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` y validar con `npm run check:supabase`
