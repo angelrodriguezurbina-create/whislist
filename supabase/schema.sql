@@ -63,8 +63,19 @@ create policy "Permitir eliminar a todos"
   on public.wishlist_items for delete
   using (true);
 
--- 3. Habilitar Realtime en la tabla
-alter publication supabase_realtime add table public.wishlist_items;
+-- 3. Habilitar Realtime en la tabla (idempotente: seguro de ejecutar varias veces)
+do $$
+begin
+  if not exists (
+    select 1
+    from pg_publication_tables
+    where pubname = 'supabase_realtime'
+      and schemaname = 'public'
+      and tablename = 'wishlist_items'
+  ) then
+    alter publication supabase_realtime add table public.wishlist_items;
+  end if;
+end $$;
 
 -- 4. Bucket de Storage para las fotos (público para lectura)
 insert into storage.buckets (id, name, public)
