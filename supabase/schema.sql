@@ -38,8 +38,10 @@ create trigger trg_wishlist_updated_at
   before update on public.wishlist_items
   for each row execute function public.set_updated_at();
 
--- 2. Seguridad (RLS): acceso público abierto para la pareja
--- (Si luego quieres protegerlo con login, puedes ajustar estas políticas)
+-- 2. Seguridad (RLS) y permisos para el rol anon / authenticated
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on table public.wishlist_items to anon, authenticated;
+
 alter table public.wishlist_items enable row level security;
 
 drop policy if exists "Permitir lectura a todos" on public.wishlist_items;

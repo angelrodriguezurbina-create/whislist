@@ -47,16 +47,20 @@ const supabase = createClient(url, key)
 let hasErrors = false
 
 // 1. Verificar tabla wishlist_items
-const { count, error: tableError } = await supabase
+const { data: rows, error: tableError } = await supabase
   .from('wishlist_items')
-  .select('*', { count: 'exact', head: true })
+  .select('id')
+  .limit(1)
 
 if (tableError) {
   hasErrors = true
-  console.error(`❌ Tabla public.wishlist_items: ${tableError.message}`)
+  console.error(`❌ Tabla public.wishlist_items: ${tableError.message || tableError.code || 'Error de acceso'}`)
+  if (tableError.hint) {
+    console.error(`   Sugerencia: ${tableError.hint}`)
+  }
   console.error('   → Ejecuta supabase/schema.sql en Supabase > SQL Editor.')
 } else {
-  console.log(`✅ Tabla public.wishlist_items conectada correctamente (${count ?? 0} ítems actuales).`)
+  console.log(`✅ Tabla public.wishlist_items conectada correctamente (${rows?.length ?? 0} fila(s) de muestra).`)
 }
 
 // 2. Verificar bucket de Storage wishlist-images
